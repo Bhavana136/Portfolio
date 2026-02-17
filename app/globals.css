@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #050505; /* Deep Rich Black */
+  --color-secondary: #0A0A0F; /* Very Dark Blue/Black */
+  
+  /* Gold/Orange Accents - Warmer, Richer */
+  --color-accent-gold: #FFD700; /* Pure Gold */
+  --color-accent-orange: #FF8C00; /* Dark Orange */
+  
+  /* Text Colors */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #94A3B8; /* Slate-400 - Cool Grey to contrast warm gold */
+  
+  /* Animations */
+  --animate-fade-in: fade-in 0.8s ease-out forwards;
+  --animate-slide-up: slide-up 0.8s ease-out forwards;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slide-up {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass-card {
+    /* Strict Glassmorphism: Transparency + Blur + Subtle Border */
+    @apply backdrop-blur-xl bg-gradient-to-br from-white/[0.03] to-transparent border border-white/[0.08] shadow-2xl;
+  }
+  
+  .glass-nav {
+    @apply backdrop-blur-2xl bg-black/50 border-b border-white/[0.05];
+  }
+  
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#FF8C00];
+  }
+
+  .border-gradient-gold {
+    @apply border border-transparent bg-gradient-to-r from-[#FFD700] via-[#FDB931] to-[#FF8C00] bg-clip-border;
+  }
+  
+  /* Premium Glow Effects */
+  .glow-text {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+}
+
+:root {
+  --background: #050505;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  overflow-x: hidden;
+  /* Premium Radial Backgrounds */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 140, 0, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-gold);
+}
